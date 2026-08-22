@@ -1,2 +1,36 @@
 # JS-Calculator-Web-App
-A simple calculator to practice my JS
+A web-based calculator with simple operators (addition, subtraction, multiplication, division), clear button and also used JS to code my own math parser. 
+
+![Alt text](./images/Screenshot%202026-08-22%20232417.png)
+
+## Features
+
+- Number pad
+- +, -, *, / buttons
+- Decimal Button
+- Equal Sign
+- Clear Screen button
+- Calculator Screen
+
+## Usage 
+
+- Numbers to represent desired values
+- Operator Buttons (+, -, *, /) to do operation on desired values
+- Decimal button to perform operations with decimals
+- Equal button to see result of your equation
+- Clear screen button to start new equation
+- This calculator doesnt allow double operators (e.g. ++, **, +-), doing this will result in the word 'Error' shown on the calculator screen
+
+## Run Local
+
+Clone the repo `https://github.com/cziwu12/JS-Calculator-Web-App.git` and open `index.html`
+
+## Techstack 
+
+- HTML
+- CSS
+- JS
+
+## License
+
+This project is licensed under the GNU General Public License v3.0 (GPLv3).
