@@ -1,11 +1,4 @@
 const display = document.getElementById("display");
-const operator_list = ['+', '-', '*', '/'];
-const operators = {
-    '+': (a, b) => a + b,
-    '-': (a, b) => a - b,
-    '*': (a, b) => a * b,
-    '/': (a, b) => a / b
-};
 
 function appendToDisplay(input) {
     display.value += input;
