@@ -17,40 +17,45 @@ function clearDisplay(){
 
 function calculate(){
     try{
-        let equation = display.value.split('');
-        let prev_char = equation[0];
-        let next_result = 0;
+        const input = display.value;
 
-        console.log(equation);
+        const tokens = input.match(/(\d+\.?\d*|[+\-*/])/g);
+        if (!tokens || tokens.join('') !== input) {
+            display.value = 'Error';
+            return;
+        }  
 
-        for (let char of equation) {
-            console.log(char);
-            if (operator_list.includes(char) && operator_list.includes(prev_char)) {
-                display.value = 'Error';
-                return;
-            } else if (operator_list.includes(char) && isDigit(prev_char) && isDigit(equation[equation.indexOf(char)+1])) {
-                next_result = operators[char](char, equation[indexOf(char)+1]);
-                console.log(next_result);
+        let i = 0;
+        while (i < tokens.length) {
+            if (tokens[i] === '*' || tokens[i] === '/') {
+                const prev = parseFloat(tokens[i - 1]);
+                const next = parseFloat(tokens[i + 1]);
+
+                if (isNaN(prev) || isNaN(next)) throw new Error();
+
+                const res =  tokens[i] === '*' ? prev * next : prev / next;
+                tokens.splice(i - 1, 3, res);
+                i--; 
+            } else {
+                i++;
             }
-            prev_char = char;
         }
-        equation = equation.join('')
-        console.log(parseInt(equation));
-        display.value = eval(display.value);
-        console.log(display.value);
-    }
-    catch(error){
+
+        let result = parseFloat(tokens[0]);
+        for (let j = 1; j < tokens.length; j += 2) {
+            const op = tokens[j];
+            const next = parseFloat(tokens[j + 1]);
+
+            if (isNaN(next)) throw new Error();
+
+            if (op === '+') result += next;
+            if (op === '-') result -= next;
+        }
+
+        display.value = isNaN(result) ? 'Error' : result;
+    } catch(e) {
         display.value = "Error";
     }
 }
 
-function isDigit(char) {
-    return char >= 0 && char <= 10;
-}
 
-/*
-coding plans
-centerline vectorization
-improve ball site, add more glitches, adding more balls, interact with the glitch bar at the title
-
-*/
