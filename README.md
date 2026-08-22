@@ -1,6 +1,8 @@
 # JS-Calculator-Web-App
 A web-based calculator with simple operators (addition, subtraction, multiplication, division), clear button and also used JS to code my own math parser. 
 
+Link to calculator: https://js-calculator-web-app.vercel.app/
+
 ![Alt text](./images/Screenshot%202026-08-22%20232417.png)
 
 ## Features
